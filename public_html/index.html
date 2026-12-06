@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeshIT — Next-Gen IT Solutions, Derivatives, AI & Engineering</title>
+  <meta name="description" content="DeshIT provides Derivatives Software & Testing, NetSuite ERP, AI Implementation, Biomedical tech, Data Engineering, and Web Development worldwide." />
+  
+  <!-- Golden Logo Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,5 95,25 95,75 50,95 5,25' fill='%231a1e24' stroke='%23D4AF37' stroke-width='6'/><text x='50%' y='62%' font-size='42' font-family='sans-serif' font-weight='900' fill='%23D4AF37' text-anchor='middle'>D</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       CSS VARIABLES & THEME SETUP (Charcoal Gray & Metallic Gold)
+       ===================================================================== */
+    :root {
+      --bg-dark: #121519;
+      --bg-gray-main: #181c22;
+      --bg-gray-card: #21262f;
+      --bg-gray-card-hover: #2a303b;
+      --bg-gray-light: #2c333e;
+      --border-gray: #343c49;
+      
+      --gold-primary: #D4AF37;
+      --gold-light: #F4D35E;
+      --gold-dark: #9A7B1C;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      
+      --text-white: #f8fafc;
+      --text-muted: #9ba8b8;
+      --text-dim: #6c798a;
+      
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --container-max: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-gray-main);
+      color: var(--text-white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background Canvas for Falling 0s and 1s */
+    #binaryCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.18;
+    }
+
+    .site-wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =====================================================================
+       TYPOGRAPHY & UTILITIES
+       ===================================================================== */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-white);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Logo Branding: Desh (italic), IT (non-italic capital) in Gold */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1.75rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-logo svg {
+      width: 36px;
+      height: 36px;
+      filter: drop-shadow(0 2px 5px var(--gold-glow));
+    }
+
+    .brand-text {
+      color: var(--gold-light);
+      background: linear-gradient(135deg, #FFF0A5 0%, #D4AF37 50%, #A68019 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .brand-text em {
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .brand-text span {
+      font-style: normal;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 50px;
+    }
+
+    .section-header h2 {
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #F4D35E 0%, #D4AF37 60%, #B38E1B 100%);
+      color: #0d0f12;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.45);
+      color: #000;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-white);
+      border: 1px solid var(--border-gray);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.05);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       HEADER & NAVIGATION
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(24, 28, 34, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gray);
+      transition: var(--transition);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-light);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold-primary);
+      border-radius: 2px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-white);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       HERO SECTION (CLEAN & CENTERED)
+       ===================================================================== */
+    .hero {
+      padding: 120px 0 90px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+
+    .hero-content h1 span.gold {
+      color: var(--gold-light);
+      background: linear-gradient(135deg, #FFF1AC 0%, #D4AF37 50%, #B89222 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p.subtitle {
+      font-size: 1.25rem;
+      margin: 0 auto 38px;
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 55px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 760px;
+      margin: 0 auto;
+      padding-top: 35px;
+      border-top: 1px solid var(--border-gray);
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .stat-item p {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    /* =====================================================================
+       SERVICES SECTION
+       ===================================================================== */
+    .services-section {
+      padding: 90px 0;
+      background-color: rgba(24, 28, 34, 0.85);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--bg-gray-card);
+      border: 1px solid var(--border-gray);
+      border-radius: 14px;
+      padding: 32px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      background: var(--bg-gray-card-hover);
+    }
+
+    .service-icon-box {
+      width: 58px;
+      height: 58px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      color: var(--gold-light);
+    }
+
+    .service-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      color: var(--text-white);
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .service-tag {
+      font-size: 0.75rem;
+      background: var(--bg-gray-light);
+      color: var(--text-white);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-gray);
+    }
+
+    /* =====================================================================
+       ABOUT US & FOUNDER SECTION
+       ===================================================================== */
+    .about-section {
+      padding: 90px 0;
+    }
+
+    .about-overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+      align-items: center;
+    }
+
+    .about-card-banner {
+      background: var(--bg-gray-card);
+      border: 1px solid var(--border-gray);
+      border-radius: 16px;
+      padding: 35px;
+    }
+
+    .about-card-banner h3 {
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+    }
+
+    /* Founder Bio Card */
+    .founder-card {
+      background: linear-gradient(145deg, #1b2028, #232a35);
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 40px;
+      margin-top: 40px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .founder-header {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-bottom: 28px;
+    }
+
+    .founder-avatar {
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      background: var(--bg-gray-light);
+      border: 3px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: var(--gold-light);
+      font-weight: 800;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .founder-info h3 {
+      font-size: 1.7rem;
+      margin-bottom: 4px;
+    }
+
+    .founder-info .founder-role {
+      color: var(--gold-light);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .founder-info .exp-tag {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .skills-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .chip {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      font-weight: 500;
+    }
+
+    .founder-bio-text {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      text-align: justify;
+    }
+
+    /* =====================================================================
+       CAREERS SECTION
+       ===================================================================== */
+    .careers-section {
+      padding: 90px 0;
+      background-color: rgba(24, 28, 34, 0.9);
+    }
+
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .job-card {
+      background: var(--bg-gray-card);
+      border: 1px solid var(--border-gray);
+      border-radius: 12px;
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      transition: var(--transition);
+    }
+
+    .job-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateX(6px);
+      background: var(--bg-gray-card-hover);
+    }
+
+    .job-details h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .job-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .job-summary {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 720px;
+    }
+
+    /* =====================================================================
+       CONTACT US & LOCATIONS SECTION
+       ===================================================================== */
+    .contact-section {
+      padding: 90px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+    }
+
+    .offices-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .office-card {
+      background: var(--bg-gray-card);
+      border: 1px solid var(--border-gray);
+      border-radius: 12px;
+      padding: 22px;
+      transition: var(--transition);
+    }
+
+    .office-card:hover {
+      border-color: var(--gold-primary);
+    }
+
+    .office-city {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .office-card p {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .office-contact-link {
+      color: var(--text-white);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .office-contact-link:hover {
+      color: var(--gold-light);
+    }
+
+    /* Contact Form */
+    .contact-form-box {
+      background: var(--bg-gray-card);
+      border: 1px solid var(--border-gray);
+      border-radius: 16px;
+      padding: 36px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-white);
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      padding: 13px 16px;
+      color: var(--text-white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-notification {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .form-notification.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #34d399;
+    }
+
+    .form-notification.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #ef4444;
+      color: #f87171;
+    }
+
+    #contactForm button[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      height: 0;
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      background: #0f1216;
+      border-top: 1px solid var(--border-gray);
+      padding: 60px 0 30px;
+      font-size: 0.9rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand p {
+      margin-top: 15px;
+      max-width: 320px;
+      font-size: 0.9rem;
+    }
+
+    .footer-col h4 {
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      padding-top: 25px;
+      border-top: 1px solid #232933;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    /* =====================================================================
+       RESPONSIVENESS (MOBILE-FRIENDLY)
+       ===================================================================== */
+    @media (max-width: 992px) {
+      .about-overview-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: var(--bg-gray-main);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 40px 20px;
+        gap: 25px;
+        transition: 0.3s ease-in-out;
+        border-top: 1px solid var(--border-gray);
+      }
+
+      .nav-links.active {
+        left: 0;
+      }
+
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .founder-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .job-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND FALLING 0 & 1 CANVAS -->
+  <canvas id="binaryCanvas"></canvas>
+
+  <div class="site-wrapper">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <!-- Logo with Golden branding (*Desh*IT) -->
+          <!-- Logo with Golden branding (*Desh*IT) -->
+          <img src="logo-deshit-tagline.svg" alt="Deshit Logo" width="200">
+          <!--<a href="#home" class="brand-logo" aria-label="DeshIT Home">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="50,6 94,27 94,73 50,94 6,73 6,27" fill="#1b2028" stroke="#D4AF37" stroke-width="6"/>
+              <path d="M36 28 H54 C66 28 72 34 72 50 C72 66 66 72 54 72 H36 V28 Z" stroke="#F4D35E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="50" cy="50" r="4" fill="#D4AF37"/>
+            </svg>
+            <span class="brand-text"><em>Desh</em><span>IT</span></span>
+          </a>-->
+
+          <!-- Navigation Links -->
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-item active">Home</a></li>
+            <li><a href="#services" class="nav-item">Services</a></li>
+            <li><a href="#about" class="nav-item">About Us</a></li>
+            <li><a href="#careers" class="nav-item">Careers</a></li>
+            <li><a href="#contact" class="nav-item">Contact Us</a></li>
+            <li>
+              <a href="#contact" class="btn btn-gold" style="padding: 9px 20px; font-size: 0.88rem;">Talk to Us</a>
+            </li>
+          </ul>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION (CLEAN & CENTERED WITHOUT TERMINAL VISUAL) -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="badge">Enterprise Technology & Engineering</span>
+          <h1>Architecting Mission-Critical <span class="gold">Financial & AI</span> Solutions Worldwide</h1>
+          <p class="subtitle">
+            From capital markets derivatives software testing and NetSuite ERP integrations to life science bioinformatics and enterprise Artificial Intelligence, <strong>DeshIT</strong> delivers institutional-grade software engineering worldwide.
+          </p>
+          <div class="hero-cta">
+            <a href="#services" class="btn btn-gold">Explore Our Services</a>
+            <a href="#contact" class="btn btn-outline">Schedule Consultation</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h3>16+ Yrs</h3>
+              <p>Leadership Pedigree</p>
+            </div>
+            <div class="stat-item">
+              <h3>Est. 2023</h3>
+              <p>Global Delivery</p>
+            </div>
+            <div class="stat-item">
+              <h3>3 Hubs</h3>
+              <p>Pune • Thane • Nanded</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Comprehensive Offerings</span>
+          <h2>World-Class Technology Services</h2>
+          <p>
+            Proven expertise designed to meet complex enterprise standards across Capital Markets, ERP, Healthcare, and Scalable Cloud Architectures.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1: Derivatives -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+            </div>
+            <h3>Derivatives Application Software Development & Testing</h3>
+            <p>
+              End-to-end SDLC and STLC solutions for trade booking, risk, clearing, and regulatory compliance. Extensive verification across <strong>Murex, IHS Markit, Tradeweb,</strong> and <strong>Bloomberg</strong> platforms with clearinghouse connectivity into <strong>ICE, DTCC,</strong> and <strong>LCH</strong>.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">SEF / FCA / Brexit</span>
+              <span class="service-tag">Murex & Tradeweb</span>
+              <span class="service-tag">ICE & DTCC</span>
+              <span class="service-tag">Automation Testing</span>
+            </div>
+          </div>
+
+          <!-- Service 2: NetSuite -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Oracle NetSuite Solutions</h3>
+            <p>
+              Tailored ERP implementations, SuiteCommerce configurations, SuiteScript automation, and third-party API integrations. We streamline financial accounting, order processing, and multi-currency global operations for high-growth enterprises.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">SuiteScript 2.0</span>
+              <span class="service-tag">ERP Migration</span>
+              <span class="service-tag">Workflow Automation</span>
+              <span class="service-tag">API Integration</span>
+            </div>
+          </div>
+
+          <!-- Service 3: AI Implementation -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.36 2.07 6.24 5 7.42V20a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2.58c2.93-1.18 5-4.06 5-7.42a8 8 0 0 0-8-8z"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+            </div>
+            <h3>AI Implementation Worldwide</h3>
+            <p>
+              Turn cutting-edge Generative AI and Machine Learning into measurable operational value. We engineer autonomous agents, Retrieval-Augmented Generation (RAG) knowledge systems, predictive analytics, and automated decision flows globally.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">GenAI & LLMs</span>
+              <span class="service-tag">Autonomous Agents</span>
+              <span class="service-tag">Predictive ML</span>
+              <span class="service-tag">Secure Deployment</span>
+            </div>
+          </div>
+
+          <!-- Service 4: Biomedical & Biotechnology -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 3.5-1 5 1.5 1 3.5.5 5-1l10-10c1.5-1.5 2-3.5 1-5s-3.5-.5-5 1z"/><path d="m14 7 3 3"/></svg>
+            </div>
+            <h3>Biomedical & Biotechnology Services</h3>
+            <p>
+              Specialized bioinformatics engineering, medical device software validation, clinical trial data workflows, and HIPAA/GAMP-compliant healthtech software development ensuring strict diagnostic accuracy and patient data security.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">HealthTech QA</span>
+              <span class="service-tag">Bioinformatics</span>
+              <span class="service-tag">GAMP & HIPAA</span>
+              <span class="service-tag">Clinical Data</span>
+            </div>
+          </div>
+
+          <!-- Service 5: Data Engineering & Data Science -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3>Data Engineering & Data Science</h3>
+            <p>
+              Scalable ETL/ELT data pipelines, modern data warehousing (Snowflake, BigQuery, Databricks), advanced statistical modeling, and real-time visualization dashboards that convert unstructured data into strategic clarity.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Real-Time ETL</span>
+              <span class="service-tag">Snowflake / Spark</span>
+              <span class="service-tag">Predictive Models</span>
+              <span class="service-tag">BI Dashboards</span>
+            </div>
+          </div>
+
+          <!-- Service 6: Web Development -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Enterprise Website & Web App Development</h3>
+            <p>
+              Modern, secure, high-performance web applications built on modern frameworks. Full-stack cloud engineering tailored for responsiveness, search engine dominance, frictionless UX, and seamless enterprise API connectivity.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">React / Next.js / Node</span>
+              <span class="service-tag">Cloud Native</span>
+              <span class="service-tag">Enterprise UI/UX</span>
+              <span class="service-tag">High Performance</span>
+            </div>
+          </div>
+
+          <!-- Service 7: Biomedical & Biotechnology -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 3.5-1 5 1.5 1 3.5.5 5-1l10-10c1.5-1.5 2-3.5 1-5s-3.5-.5-5 1z"/><path d="m14 7 3 3"/></svg>
+            </div>
+            <h3>Content Writing, News Media & Digital Marketing Services</h3>
+            <p>
+              We deliver end-to-end content writing, news media outreach, Social Media Management and digital marketing solutions. From SEO copywriting, blog writing, and press release distribution to digital PR, SMM, PPC, and ORM, we boost search rankings, drive organic traffic, and accelerate brand growth.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Content Writing</span>
+              <span class="service-tag">News Media</span>
+              <span class="service-tag">Digital Marketing</span>
+              <span class="service-tag">Social Media Management</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Who We Are</span>
+          <h2>About DeshIT</h2>
+          <p>Founded in 2023 with a mission to deliver precision-driven, zero-compromise IT solutions to global enterprises.</p>
+        </div>
+
+        <div class="about-overview-grid">
+          <div class="about-card-banner">
+            <h3>Our Journey & Mission</h3>
+            <p>
+              Established in <strong>2023</strong>, <strong>DeshIT</strong> was founded to bridge the gap between complex regulatory demands in global capital markets and next-generation software development. We have rapidly grown with strategic delivery centers in <strong>Pune, Thane, and Nanded</strong>.
+            </p>
+            <p>
+              We bring down-to-earth dependability combined with Tier-1 institutional rigor. Whether assisting a tier-one investment bank with Brexit/FCA regulatory clearing or enabling biotechnology firms to harness AI, our client-first ethos guarantees excellence.
+            </p>
+          </div>
+
+          <div class="about-card-banner">
+            <h3>Why Partner With Us?</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px;">
+              <li style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: var(--gold-light); font-size: 1.1rem;">✔</span>
+                <span><strong>Specialized Domain Prowess:</strong> Deep expertise in Investment Banking, OTC Derivatives, and Regulatory Frameworks.</span>
+              </li>
+              <li style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: var(--gold-light); font-size: 1.1rem;">✔</span>
+                <span><strong>End-to-End Delivery:</strong> Seamless bridge between requirement engineering, automated STLC, and cloud deployments.</span>
+              </li>
+              <li style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: var(--gold-light); font-size: 1.1rem;">✔</span>
+                <span><strong>Agile & Future-Ready:</strong> Certified Scrum practices and continuous AI-driven modernization.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- FOUNDER SPOTLIGHT -->
+        <div class="founder-card">
+          <div class="founder-header">
+            <div class="founder-avatar" title="Moreshwar Deshmukh — Founder, DeshIT">
+              MD
+            </div>
+            <div class="founder-info">
+              <h3>Moreshwar Deshmukh</h3>
+              <div class="founder-role">Founder & Chief Technology Officer</div>
+              <div class="exp-tag">16+ Years Experience in Quality Engineering, Global Delivery & Capital Markets</div>
+            </div>
+          </div>
+
+          <div class="skills-chips">
+            <span class="chip">Project Management</span>
+            <span class="chip">Scrum Master</span>
+            <span class="chip">STLC Specialist</span>
+            <span class="chip">QTP & Selenium Automation</span>
+            <span class="chip">TestComplete</span>
+            <span class="chip">API Testing</span>
+            <span class="chip">Murex Platform</span>
+            <span class="chip">Tradeweb & Bloomberg</span>
+            <span class="chip">SEF / FCA / Brexit Compliance</span>
+            <span class="chip">ICE, DTCC & LCH Clearing</span>
+          </div>
+
+          <div class="founder-bio-text">
+            <p>
+              <strong>Moreshwar Deshmukh</strong> is a dynamic and versatile technology leader with an exemplary track record spanning over <strong>16+ years</strong> in software testing operations, automation frameworks, and large-scale delivery management. His expertise encompasses developing, optimizing, and tailoring robust test strategies, frameworks, and methodologies directly coupled with day-to-day operations of multi-million dollar portfolios.
+            </p>
+            <p>
+              Exhibiting mastery across all stages of the <strong>Software Testing Life Cycle (STLC), CI/CD, Test Planning, Defect Management</strong>, and Implementation, he has delivered world-class engineering across <em>Investment Banking, Derivatives Finance, Digital Archives, HealthTech, Embedded Systems, and e-Learning</em> domains.
+            </p>
+            <p>
+              He possesses hands-on expertise with key derivatives trading and booking ecosystems—including <strong>Murex, IHS Markit, Tradeweb, and Bloomberg</strong>—alongside global clearinghouses such as <strong>ICE, DTCC, and LCH</strong>. He has steered regulatory compliance for <strong>SEF, FCA, and post-Brexit</strong> frameworks. Under his guidance, DeshIT helps global enterprises transform, modernize, and safeguard their technology estates.
+            </p>
+          </div>
+        </div>
+
+        <!-- FOUNDER SPOTLIGHT -->
+        <div class="founder-card">
+          <div class="founder-header">
+            <div class="founder-avatar" title="Avinash K. — WebXpert, DeshIT">
+              AK
+            </div>
+            <div class="founder-info">
+              <h3>Avinash K.</h3>
+              <div class="founder-role">WebXpert & Chief Technology Officer</div>
+              <div class="exp-tag">16+ Years Experience in Web Services</div>
+            </div>
+          </div>
+
+          <div class="skills-chips">
+            <span class="chip">Core PHP, CodeIgniter</span>
+            <span class="chip">Laravel, Wordpress</span>
+            <span class="chip">JavaScript, jQuery, MySQL</span>
+            <span class="chip">REST APIs, CI/CD</span>
+            <span class="chip">Git, Github, Gitlab</span>
+            <span class="chip">HTML, CSS</span>
+            <span class="chip">Smarty, Twig, ReactJS</span>
+            <span class="chip">Apache, IIS, Linux, Ubuntu, Windows</span>
+          </div>
+
+          <div class="founder-bio-text">
+            <p>
+              <strong>Avinash K.</strong> is a Dynamic Software Engineer and Technical Lead with over <strong>15+ years</strong> of experience delivering high-impact web solutions across <strong>e-learning, e-commerce, healthcare, and real estate</strong>. Proven track record in architecting full-stack applications from the ground up, including flagship projects like JLGB and Evolve. <strong>Proficient in PHP frameworks (Laravel, CodeIgniter), JavaScript, ReactJS, WordPress, and REST APIs to build scalable</strong> , responsive platforms.
+            </p>
+            <p>
+              Strategic Project Manager skilled in orchestrating end-to-end project delivery—from initial requirement analysis and sprint planning to final closure. Experienced in leading cross-functional teams using Agile methodologies, optimizing resource allocation, and managing daily sprints to consistently meet milestones and exceed client expectations.
+            </p>
+            <p>
+              Data-driven problem solver specializing in database architecture, schema optimization, and management using <strong>MySQL</strong> and <strong>MongoDB</strong>. Dedicated to ensuring data integrity, enhancing retrieval efficiency, and driving continuous innovation to maximize overall system performance and user engagement.
+            </p>
+          </div>
+        </div>
+
+        <!-- FOUNDER SPOTLIGHT -->
+        <div class="founder-card">
+          <div class="founder-header">
+            <div class="founder-avatar" title="Manuja K. — WebXpert, DeshIT">
+              MK
+            </div>
+            <div class="founder-info">
+              <h3>Manuja K.</h3>
+              <div class="founder-role">Media & Content Operations Manager</div>
+              <div class="exp-tag">Content Operations, OTT, Media Streaming, Media Asset Management</div>
+            </div>
+          </div>
+
+          <div class="skills-chips">
+            <span class="chip">Content Strategy</span>
+            <span class="chip">Website Localization</span>
+            <span class="chip">Metadata Management</span>
+            <span class="chip">YouTube Optimization & Content Operations</span>
+            <span class="chip">Ghostwriting, SEO & SEM</span>
+            <span class="chip">Technical Writing</span>
+            <span class="chip">OTT & Digital Media</span>
+            <span class="chip">Language Operations</span>
+          </div>
+
+          <div class="founder-bio-text">
+            <p>
+              <strong>Manuja K.</strong> is a Senior Manager in Content Operations and Localization driving end-to-end website localization, CMS management, and multilingual content strategy across English, Hindi, and Marathi. Proven leader overseeing JioHotstar and National Geographic operations across <strong>5,000+ episodes</strong>, authoring SOPs, streamlining digital workflows, and guiding cross-functional teams to deliver scalable, on-time global web projects.
+            </p>
+            <p>
+              Expert in <strong>multilingual SEO, UX copywriting, landing page optimization, metadata management</strong>, and content architecture to maximize organic traffic, discoverability, and user engagement. Enforces strict Linguistic Quality Assurance (LQA), localization testing, and web content audits to guarantee cultural relevance, brand consistency, and seamless user experiences across <strong>high-traffic digital platforms</strong>  and websites.
+            </p>
+            <p>
+              Strategic leader seeking Senior Manager opportunities in Website Localization, Content Operations, AI Language Operations, and Digital Content Strategy. Combines deep expertise in web analytics, YouTube optimization, and international SEO to scale digital ecosystems, boost conversion rates, and help global media and tech brands connect meaningfully with diverse audiences.
+            </p>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- CAREERS SECTION -->
+    <section class="careers-section" id="careers">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Join Our Team</span>
+          <h2>Current Openings</h2>
+          <p>
+            Build the future of technology with us. Work on mission-critical banking systems, AI engines, and enterprise solutions.
+          </p>
+        </div>
+
+        <div class="job-list">
+          <!-- Job 1 -->
+          <div class="job-card">
+            <div class="job-details">
+              <h3>Lead QA Automation Engineer (Derivatives & Capital Markets)</h3>
+              <div class="job-meta">
+                <span>📍 Pune / Thane / Hybrid</span>
+                <span>💼 5–9 Years Exp</span>
+                <span>🏷️ Derivatives, Selenium, Murex, STLC</span>
+              </div>
+              <p class="job-summary">
+                Lead test strategy and automation suites for trading and regulatory platforms (SEF, FCA). Experience with financial platforms (Murex/Tradeweb/Bloomberg) and API automation required.
+              </p>
+            </div>
+            <button class="btn btn-gold" onclick="applyForRole('Lead QA Automation Engineer (Derivatives & Capital Markets)')">Apply Now</button>
+          </div>
+
+          <!-- Job 2 -->
+          <div class="job-card">
+            <div class="job-details">
+              <h3>Oracle NetSuite Consultant & SuiteScript Developer</h3>
+              <div class="job-meta">
+                <span>📍 Pune / Thane / Remote</span>
+                <span>💼 3–6 Years Exp</span>
+                <span>🏷️ NetSuite, SuiteScript 2.0, SuiteTalk</span>
+              </div>
+              <p class="job-summary">
+                Design, customize, and maintain NetSuite ERP deployments, SuiteScripts, custom workflows, and third-party accounting/e-commerce integrations for international clients.
+              </p>
+            </div>
+            <button class="btn btn-gold" onclick="applyForRole('Oracle NetSuite Consultant & SuiteScript Developer')">Apply Now</button>
+          </div>
+
+          <!-- Job 3 -->
+          <div class="job-card">
+            <div class="job-details">
+              <h3>AI & Machine Learning Solutions Engineer</h3>
+              <div class="job-meta">
+                <span>📍 Global / Hybrid (Pune/Thane)</span>
+                <span>💼 2–5 Years Exp</span>
+                <span>🏷️ Python, PyTorch, LangChain, LLM Agents</span>
+              </div>
+              <p class="job-summary">
+                Implement production-ready Generative AI solutions, prompt systems, RAG pipelines, and automated intelligence agents for enterprise clients worldwide.
+              </p>
+            </div>
+            <button class="btn btn-gold" onclick="applyForRole('AI & Machine Learning Solutions Engineer')">Apply Now</button>
+          </div>
+
+          <!-- Job 4 -->
+          <div class="job-card">
+            <div class="job-details">
+              <h3>Data Engineer & ETL Pipeline Specialist</h3>
+              <div class="job-meta">
+                <span>📍 Nanded / Pune / Remote</span>
+                <span>💼 3–6 Years Exp</span>
+                <span>🏷️ Python, SQL, Snowflake, Databricks</span>
+              </div>
+              <p class="job-summary">
+                Build fault-tolerant data pipelines, batch and streaming systems, and enterprise data models to power real-time business intelligence and data science workflows.
+              </p>
+            </div>
+            <button class="btn btn-gold" onclick="applyForRole('Data Engineer & ETL Pipeline Specialist')">Apply Now</button>
+          </div>
+
+          <!-- Job 5 -->
+          <div class="job-card">
+            <div class="job-details">
+              <h3>Full Stack Web Developer (React & Node.js)</h3>
+              <div class="job-meta">
+                <span>📍 Pune / Thane / Nanded</span>
+                <span>💼 2–5 Years Exp</span>
+                <span>🏷️ React, Node.js, TypeScript, Cloud</span>
+              </div>
+              <p class="job-summary">
+                Develop responsive, scalable web applications, REST/GraphQL APIs, and customer-facing digital portals using modern cloud-native architectures.
+              </p>
+            </div>
+            <button class="btn btn-gold" onclick="applyForRole('Full Stack Web Developer (React & Node.js)')">Apply Now</button>
+          </div>
+
+          <!-- Job 6 -->
+          <div class="job-card">
+            <div class="job-details">
+              <h3>Agentic AI Fresher Intern</h3>
+              <div class="job-meta">
+                <span>📍 Remote</span>
+                <span>💼 Internship / Fresher</span>
+                <span>🏷️ Agentic AI, LLMs, Prompt Engineering, APIs, Automation</span>
+              </div>
+              <p class="job-summary">
+                Are you passionate about Artificial Intelligence and curious about the future of autonomous AI agents? Here's an opportunity to kickstart your career in Agentic AI!
+              </p>
+            </div>
+            <button class="btn btn-gold" onclick="applyForRole('Agentic AI Fresher Intern')">Apply Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Get In Touch</span>
+          <h2>Contact Us</h2>
+          <p>
+            Have a project in mind or need expert technology consulting? Reach out to our offices in Pune, Thane, or Nanded.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Office Locations -->
+          <div class="offices-container">
+            <!-- Pune Office -->
+            <div class="office-card">
+              <div class="office-city">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Pune Corporate Office
+              </div>
+              <p>K303, K-City, KeshavNagar, Pune, Maharashtra, India.</p>
+              <p><a href="mailto:info@deshit.in" class="office-contact-link">✉ info@deshit.in</a></p>
+            </div>
+
+            <!-- Thane Office -->
+            <div class="office-card">
+              <div class="office-city">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Thane Executive Office
+              </div>
+              <p>B1902, Rustomjee Atelier, Rustomjee Urbania, Majiwada, Thane, Maharashtra, India.</p>
+              <p><a href="tel:02231688625" class="office-contact-link">📞 Phone: 022 31688625</a></p>
+              <p><a href="mailto:info@deshit.in" class="office-contact-link">✉ info@deshit.in</a></p>
+            </div>
+
+            <!-- Nanded Office -->
+            <div class="office-card">
+              <div class="office-city">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Nanded Regional Center
+              </div>
+              <p>Pitruchhya, 71, ND1, 6E, CIDCO, New Nanded, Maharashtra, India.</p>
+              <p><a href="tel:0246218117159" class="office-contact-link">📞 Phone: 0246218117159</a></p>
+              <p><a href="mailto:info@deshit.in" class="office-contact-link">✉ info@deshit.in</a></p>
+            </div>
+          </div>
+
+          <!-- Contact Form Template -->
+          <div class="contact-form-box">
+            <h3 style="margin-bottom: 20px;">Send Us a Message</h3>
+
+            <div id="formStatus" class="form-notification"></div>
+
+            <form id="contactForm" action="send-mail.php" method="POST" enctype="multipart/form-data" onsubmit="handleFormSubmit(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="senderName">Your Full Name *</label>
+                  <input type="text" id="senderName" name="name" class="form-control" placeholder="e.g. Rahul Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label for="senderEmail">Email Address *</label>
+                  <input type="email" id="senderEmail" name="email" class="form-control" placeholder="name@company.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="senderPhone">Phone Number</label>
+                  <input type="tel" id="senderPhone" name="phone" class="form-control" placeholder="+91 98765 43210" />
+                </div>
+                <div class="form-group">
+                  <label for="interestedService">Service Area of Interest</label>
+                  <select id="interestedService" name="service" class="form-control">
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Derivatives Software & Testing">Derivatives Software & Testing</option>
+                    <option value="NetSuite Solutions">NetSuite Solutions</option>
+                    <option value="AI Implementation">AI Implementation</option>
+                    <option value="Data Engineering & Data Science">Data Engineering & Data Science</option>
+                    <option value="Biomedical & Biotechnology">Biomedical & Biotechnology</option>
+                    <option value="Website Development">Website Development</option>
+                    <option value="Career Application">Career Application</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="formSubject">Subject Line *</label>
+                <input type="text" id="formSubject" name="subject" class="form-control" placeholder="Inquiry about software services..." required />
+              </div>
+
+              <div class="form-group">
+                <label for="formMessage">Your Message / Requirements *</label>
+                <textarea id="formMessage" name="message" rows="5" class="form-control" placeholder="Please elaborate on your project requirements, scope, or timeline..." required></textarea>
+              </div>
+
+              <!-- CV upload: shown only for career applications -->
+              <div class="form-group" id="cvGroup" style="display: none;">
+                <label for="cvFile">Attach your CV / Resume * <span style="font-weight: 400; opacity: 0.8;">(PDF, DOC or DOCX, max 5 MB)</span></label>
+                <input type="file" id="cvFile" name="cv" class="form-control" style="padding: 10px; cursor: pointer;" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+              </div>
+
+              <!-- Spam trap: real visitors never see or fill this -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <button type="submit" id="submitBtn" class="btn btn-gold" style="width: 100%;">
+                Send Message to info@deshit.in
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#home" class="brand-logo">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 30px; height: 30px;">
+                <polygon points="50,6 94,27 94,73 50,94 6,73 6,27" fill="#1b2028" stroke="#D4AF37" stroke-width="6"/>
+                <path d="M36 28 H54 C66 28 72 34 72 50 C72 66 66 72 54 72 H36 V28 Z" stroke="#F4D35E" stroke-width="6"/>
+              </svg>
+              <span class="brand-text"><em>Desh</em><span>IT</span></span>
+            </a>
+            <p>
+              DeshIT IT Solutions — Delivering institutional-grade Derivatives software testing, NetSuite solutions, AI implementations, and web engineering. Established 2023.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#careers">Careers</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Domain Services</h4>
+            <ul>
+              <li><a href="#services">Derivatives QA & Testing</a></li>
+              <li><a href="#services">NetSuite Solutions</a></li>
+              <li><a href="#services">Global AI Implementations</a></li>
+              <li><a href="#services">Biomedical Engineering</a></li>
+              <li><a href="#services">Data Science & Pipelines</a></li>
+              <li><a href="#services">Content Writing, News Media & Digital Marketing Services</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Central Communication</h4>
+            <p style="margin-bottom: 6px;">Email: <a href="mailto:info@deshit.in" style="color: var(--gold-light); text-decoration: none;">info@deshit.in</a></p>
+            <p style="margin-bottom: 6px;">Thane: 022 31688625</p>
+            <p style="margin-bottom: 6px;">Nanded: 0246218117159</p>
+            <p>Pune Hub: KeshavNagar, Pune</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>© <span id="currentYear"></span> <strong>DeshIT IT Solutions</strong>. All Rights Reserved.</div>
+          <div>Founded by Moreshwar Deshmukh | Established in 2023</div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =====================================================================
+       SCRIPTS: Falling 0 and 1 Animation, Careers Auto-fill & Form Handling
+       ===================================================================== -->
+  <script>
+    // 1. DYNAMIC CURRENT YEAR
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // 2. MOBILE MENU TOGGLE
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // 3. FALLING "0" AND "1" BINARY MATRIX CANVAS BACKGROUND
+    const canvas = document.getElementById('binaryCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const binaryChars = ['0', '1'];
+    const fontSize = 16;
+    let columns = Math.floor(width / fontSize);
+    let drops = [];
+
+    function initDrops() {
+      columns = Math.floor(width / fontSize);
+      drops = [];
+      for (let i = 0; i < columns; i++) {
+        drops[i] = Math.floor(Math.random() * -100);
+      }
+    }
+    initDrops();
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initDrops();
+    });
+
+    function drawBinaryRain() {
+      ctx.fillStyle = 'rgba(24, 28, 34, 0.08)';
+      ctx.fillRect(0, 0, width, height);
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = binaryChars[Math.floor(Math.random() * binaryChars.length)];
+
+        if (Math.random() > 0.88) {
+          ctx.fillStyle = '#F4D35E'; // Golden highlight
+        } else {
+          ctx.fillStyle = '#64748b'; // Soft slate gray
+        }
+
+        ctx.font = fontSize + 'px monospace';
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+      requestAnimationFrame(drawBinaryRain);
+    }
+    requestAnimationFrame(drawBinaryRain);
+
+    // 4. CAREER "APPLY NOW" CLICK REDIRECTION & AUTO-FILL
+    function applyForRole(jobTitle) {
+      const contactSection = document.getElementById('contact');
+      const subjectInput = document.getElementById('formSubject');
+      const serviceSelect = document.getElementById('interestedService');
+      const messageArea = document.getElementById('formMessage');
+
+      subjectInput.value = `Job Application: ${jobTitle}`;
+      serviceSelect.value = 'Career Application';
+      toggleCvField();
+      messageArea.value = `Dear DeshIT Recruitment Team,\n\nI am applying for the position of "${jobTitle}". Please find my experience summary below:\n\n[Add details of your STLC/tools/experience here]`;
+
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+
+      subjectInput.focus();
+      subjectInput.style.borderColor = '#D4AF37';
+    }
+
+    // 4b. CV UPLOAD FIELD: shown (and required) only for career applications
+    function toggleCvField() {
+      const select = document.getElementById('interestedService');
+      const group = document.getElementById('cvGroup');
+      const input = document.getElementById('cvFile');
+      if (!select || !group || !input) { return; }
+      const isCareer = select.value === 'Career Application';
+      group.style.display = isCareer ? 'block' : 'none';
+      input.required = isCareer;
+      if (!isCareer) { input.value = ''; }
+    }
+    document.getElementById('interestedService').addEventListener('change', toggleCvField);
+    toggleCvField();
+
+    // 5. CONTACT FORM HANDLER -> POSTS TO send-mail.php (PHP sends email to info@deshit.in)
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const form = document.getElementById('contactForm');
+      const statusBox = document.getElementById('formStatus');
+      const btn = document.getElementById('submitBtn');
+      const originalLabel = btn.innerHTML;
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      statusBox.className = 'form-notification';
+
+      const showStatus = (type, html) => {
+        statusBox.className = 'form-notification ' + type;
+        statusBox.innerHTML = html;
+        statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      const cvInput = document.getElementById('cvFile');
+      const cvFile = cvInput && cvInput.files && cvInput.files[0];
+      if (cvFile && cvFile.size > 5 * 1024 * 1024) {
+        showStatus('error', '<strong>Sorry,</strong> your CV file is too large (maximum 5 MB).');
+        btn.disabled = false;
+        btn.innerHTML = originalLabel;
+        return;
+      }
+
+      try {
+        // FormData (multipart) carries the CV file; the browser sets the Content-Type itself
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          showStatus('success', '<strong>Thank you!</strong> Your message has been sent to DeshIT. We will get back to you shortly.');
+          form.reset();
+          toggleCvField();
+        } else {
+          showStatus('error', '<strong>Sorry,</strong> ' + (result.message || 'your message could not be sent. Please try again.'));
+        }
+      } catch (err) {
+        showStatus('error', '<strong>Sorry,</strong> something went wrong. Please try again or email us directly at <strong>info@deshit.in</strong>.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalLabel;
+      }
+    }
+
+    // 6. ACTIVE NAV LINK HIGHLIGHTER ON SCROLL
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === `#${current}`) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
