@@ -1,0 +1,20 @@
+# robots.txt for https://deshit.in/
+User-agent: *
+Allow: /
+
+# Protect sensitive, administrative, and backend routes
+Disallow: /admin/
+Disallow: /login/
+Disallow: /dashboard/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /private/
+Disallow: /vendor/
+Disallow: /tmp/
+Disallow: /send-mail.php
+
+# Avoid duplicate crawling of parameterized URLs
+Disallow: /*?*
+
+Sitemap: https://deshit.in/sitemap.xml

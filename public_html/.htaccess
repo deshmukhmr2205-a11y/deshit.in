@@ -1,0 +1,53 @@
+# =====================================================================
+# DeshIT Apache Configuration: Security Headers, Crawl Protection & SEO
+# =====================================================================
+
+AddDefaultCharset UTF-8
+Options -Indexes
+
+# Block direct web access to dotfiles and sensitive files (.git, .env, .htaccess, etc.)
+<FilesMatch "^\.(?!well-known)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  # Enforce X-Robots-Tag: noindex, nofollow on sensitive routes and PHP endpoints
+  SetEnvIfNoCase Request_URI "^/(admin|login|dashboard|config|includes|api|private|vendor|tmp)(/|$)" NOINDEX_ROUTE=1
+  SetEnvIfNoCase Request_URI "\.php$" NOINDEX_ROUTE=1
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=NOINDEX_ROUTE
+
+  # Baseline Web Security Headers
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+
+  # Content Security Policy aligned with single-file assets, Google Fonts, and async GA4/GTM/AdSense
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com https://googleads.g.doubleclick.net;"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block access to hidden directories/files (except .well-known)
+  RewriteRule "(^|/)\.(?!well-known)" - [F,L]
+
+  # Canonicalize /index.html -> / to prevent duplicate-content indexing
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+</IfModule>
+
+# Static asset caching for Core Web Vitals
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
