@@ -239,6 +239,31 @@
             }
           }
         ]
+      },
+      {
+        "@type": "JobPosting",
+        "@id": "https://deshit.in/#job-full-stack-intern",
+        "title": "Full Stack Web Developer Intern",
+        "description": "<p>DeshIT IT Solutions is seeking a motivated Full Stack Web Developer Intern (Remote, Fresher/Internship) to build responsive web interfaces, backend REST APIs, and database-driven enterprise web applications.</p><p><strong>Key Responsibilities:</strong> Assist in developing frontend UI components using HTML, CSS, JavaScript, and React; build and test backend endpoints with Node.js; collaborate using Git/GitHub in Agile sprints; and support testing, debugging, and performance optimization.</p><p><strong>Required Skills:</strong> HTML5, CSS3, JavaScript, React, Node.js, REST APIs, Git, and basic relational/NoSQL database concepts.</p>",
+        "identifier": {
+          "@type": "PropertyValue",
+          "name": "DeshIT IT Solutions",
+          "value": "DESHIT-JOB-07"
+        },
+        "datePosted": "2026-12-20",
+        "validThrough": "2027-03-20T23:59:59+05:30",
+        "employmentType": "INTERN",
+        "hiringOrganization": {
+          "@id": "https://deshit.in/#organization"
+        },
+        "jobLocationType": "TELECOMMUTE",
+        "applicantLocationRequirements": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "skills": "HTML, CSS, JavaScript, React, Node.js, REST APIs, Git",
+        "directApply": true,
+        "url": "https://deshit.in/#careers"
       }
     ]
   }
@@ -698,6 +723,7 @@
     }
 
     .founder-avatar {
+      position: relative;
       width: 95px;
       height: 95px;
       border-radius: 50%;
@@ -712,6 +738,34 @@
       overflow: hidden;
       flex-shrink: 0;
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .founder-avatar .founder-initials {
+      position: relative;
+      z-index: 1;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .founder-avatar .founder-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .founder-avatar .founder-photo.is-loaded {
+      opacity: 1;
+    }
+
+    .founder-avatar .is-hidden {
+      display: none;
     }
 
     .founder-info h3 {
@@ -1329,7 +1383,8 @@
         <div class="founder-card">
           <div class="founder-header">
             <div class="founder-avatar" title="Moreshwar Deshmukh — Founder, DeshIT">
-              MD
+              <span class="founder-initials">MD</span>
+              <img class="founder-photo" src="images/founders/moreshwar-deshmukh.jpg" alt="Moreshwar Deshmukh — Founder &amp; Chief Technology Officer, DeshIT" width="95" height="95" loading="lazy" decoding="async">
             </div>
             <div class="founder-info">
               <h3>Moreshwar Deshmukh</h3>
@@ -1367,8 +1422,9 @@
         <!-- FOUNDER SPOTLIGHT -->
         <div class="founder-card">
           <div class="founder-header">
-            <div class="founder-avatar" title="Avinash K. — WebXpert, DeshIT">
-              AK
+            <div class="founder-avatar" title="Avinash Kale — WebXpert &amp; Chief Technology Officer, DeshIT">
+              <span class="founder-initials">AK</span>
+              <img class="founder-photo" src="images/founders/avinash-kale.jpg" alt="Avinash Kale — WebXpert &amp; Chief Technology Officer, DeshIT" width="95" height="95" loading="lazy" decoding="async">
             </div>
             <div class="founder-info">
               <h3>Avinash Kale</h3>
@@ -1404,8 +1460,9 @@
         <!-- FOUNDER SPOTLIGHT -->
         <div class="founder-card">
           <div class="founder-header">
-            <div class="founder-avatar" title="Nilkanth Done — Technical Project Manager, DeshIT">
-              ND
+            <div class="founder-avatar" title="Nilkanth Done — Project Manager, DeshIT">
+              <span class="founder-initials">ND</span>
+              <img class="founder-photo" src="images/founders/nilkanth-done.jpg" alt="Nilkanth Done — Project Manager, DeshIT" width="95" height="95" loading="lazy" decoding="async">
             </div>
             <div class="founder-info">
               <h3>Nilkanth Done</h3>
@@ -1433,7 +1490,8 @@
         <div class="founder-card">
           <div class="founder-header">
             <div class="founder-avatar" title="Shivnath Gudmewar — Technical Project Manager, DeshIT">
-              SG
+              <span class="founder-initials">SG</span>
+              <img class="founder-photo" src="images/founders/shivnath-gudmewar.jpg" alt="Shivnath Gudmewar — Technical Project Manager, DeshIT" width="95" height="95" loading="lazy" decoding="async">
             </div>
             <div class="founder-info">
               <h3>Shivnath Gudmewar</h3>
@@ -1464,8 +1522,9 @@
         <!-- FOUNDER SPOTLIGHT -->
         <div class="founder-card">
           <div class="founder-header">
-            <div class="founder-avatar" title="Manuja Kulkarni — WebXpert, DeshIT">
-              MK
+            <div class="founder-avatar" title="Manuja Kulkarni — Media &amp; Content Operations Manager, DeshIT">
+              <span class="founder-initials">MK</span>
+              <img class="founder-photo" src="images/founders/manuja-kulkarni.jpg" alt="Manuja Kulkarni — Media &amp; Content Operations Manager, DeshIT" width="95" height="95" loading="lazy" decoding="async">
             </div>
             <div class="founder-info">
               <h3>Manuja Kulkarni</h3>
@@ -1566,7 +1625,7 @@
             <button type="button" class="btn btn-gold job-apply-btn" data-role="AI & Machine Learning Solutions Engineer">Apply Now</button>
           </article>
 
-          <!-- Job 4 -->
+          <!-- Job 4
           <article class="job-card">
             <div class="job-details">
               <h3>Data Engineer & ETL Pipeline Specialist</h3>
@@ -1581,8 +1640,9 @@
             </div>
             <button type="button" class="btn btn-gold job-apply-btn" data-role="Data Engineer & ETL Pipeline Specialist">Apply Now</button>
           </article>
+           -->
 
-          <!-- Job 5 -->
+          <!-- Job 5 
           <article class="job-card">
             <div class="job-details">
               <h3>Full Stack Web Developer (React & Node.js)</h3>
@@ -1597,8 +1657,10 @@
             </div>
             <button type="button" class="btn btn-gold job-apply-btn" data-role="Full Stack Web Developer (React & Node.js)">Apply Now</button>
           </article>
+          -->
 
-          <!-- Job 6 -->
+
+          <!-- Job 6 
           <article class="job-card">
             <div class="job-details">
               <h3>Agentic AI Fresher Intern</h3>
@@ -1613,6 +1675,24 @@
             </div>
             <button type="button" class="btn btn-gold job-apply-btn" data-role="Agentic AI Fresher Intern">Apply Now</button>
           </article>
+          -->
+
+          <!-- Job 7 -->
+          <article class="job-card" id="job-full-stack-intern">
+            <div class="job-details">
+              <h3>Full Stack Web Developer Intern</h3>
+              <div class="job-meta">
+                <span>📍 Remote</span>
+                <span>💼 Internship / Fresher</span>
+                <span>🏷️ HTML, CSS, JavaScript, React, Node.js, REST APIs, Git</span>
+              </div>
+              <p class="job-summary">
+                Join DeshIT as a Full Stack Web Developer Intern to build responsive user interfaces, backend REST APIs, and database-driven web applications. Ideal for freshers eager to gain hands-on Agile engineering experience across frontend, backend, and cloud deployment workflows.
+              </p>
+            </div>
+            <button type="button" class="btn btn-gold job-apply-btn" data-role="Full Stack Web Developer Intern">Apply Now</button>
+          </article>
+
         </div>
       </div>
     </section>
@@ -1990,6 +2070,41 @@
           item.classList.add('active');
         }
       });
+    });
+    // 7. FOUNDER AVATAR IMAGE FALLBACK TO CIRCULAR INITIALS
+    document.querySelectorAll('.founder-avatar').forEach(avatar => {
+      const img = avatar.querySelector('.founder-photo');
+      const initials = avatar.querySelector('.founder-initials');
+      if (!img || !initials) { return; }
+
+      const showPhoto = () => {
+        img.classList.remove('is-hidden');
+        img.classList.add('is-loaded');
+        initials.classList.add('is-hidden');
+      };
+
+      const showInitials = () => {
+        img.classList.remove('is-loaded');
+        img.classList.add('is-hidden');
+        initials.classList.remove('is-hidden');
+      };
+
+      img.addEventListener('load', () => {
+        if (img.naturalWidth > 0) {
+          showPhoto();
+        } else {
+          showInitials();
+        }
+      });
+      img.addEventListener('error', showInitials);
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) {
+          showPhoto();
+        } else {
+          showInitials();
+        }
+      }
     });
   </script>
 </body>
