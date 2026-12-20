@@ -1757,6 +1757,7 @@
             <div id="formStatus" class="form-notification" role="status" aria-live="polite"></div>
 
             <form id="contactForm" action="send-mail.php" method="POST" enctype="multipart/form-data">
+              <input type="hidden" id="appliedRole" name="role" value="" />
               <div class="form-row">
                 <div class="form-group">
                   <label for="senderName">Your Full Name *</label>
@@ -1952,10 +1953,14 @@
       const contactSection = document.getElementById('contact');
       const subjectInput = document.getElementById('formSubject');
       const serviceSelect = document.getElementById('interestedService');
+      const roleInput = document.getElementById('appliedRole');
       const messageArea = document.getElementById('formMessage');
 
       subjectInput.value = `Job Application: ${jobTitle}`;
       serviceSelect.value = 'Career Application';
+      if (roleInput) {
+        roleInput.value = jobTitle;
+      }
       toggleCvField();
       messageArea.value = `Dear DeshIT Recruitment Team,\n\nI am applying for the position of "${jobTitle}". Please find my experience summary below:\n\n[Add details of your STLC/tools/experience here]`;
 
@@ -1979,11 +1984,15 @@
       const select = document.getElementById('interestedService');
       const group = document.getElementById('cvGroup');
       const input = document.getElementById('cvFile');
+      const roleInput = document.getElementById('appliedRole');
       if (!select || !group || !input) { return; }
       const isCareer = select.value === 'Career Application';
       group.style.display = isCareer ? 'block' : 'none';
       input.required = isCareer;
-      if (!isCareer) { input.value = ''; }
+      if (!isCareer) {
+        input.value = '';
+        if (roleInput) { roleInput.value = ''; }
+      }
     }
     document.getElementById('interestedService').addEventListener('change', toggleCvField);
     toggleCvField();
@@ -2035,8 +2044,10 @@
         const result = await response.json();
 
         if (result.success) {
-          showStatus('success', 'Thank you!', 'Your message has been sent to DeshIT. We will get back to you shortly.');
+          showStatus('success', 'Thank you!', result.message || 'Your message has been sent to DeshIT. A confirmation email has been sent to your address.');
           form.reset();
+          const roleInput = document.getElementById('appliedRole');
+          if (roleInput) { roleInput.value = ''; }
           toggleCvField();
         } else {
           showStatus('error', 'Sorry,', result.message || 'your message could not be sent. Please try again.');
