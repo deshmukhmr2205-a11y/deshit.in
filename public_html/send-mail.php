@@ -121,7 +121,7 @@ function send_auto_reply(
         $replySubject = 'Thank You for Applying at DeshIT — Application Received';
 
         $replyBody  = "Dear {$name},\n\n";
-        $replyBody .= "Thank you for applying for the position of \"{$roleLabel}\" at DeshIT IT Solutions.\n\n";
+        $replyBody .= "Thank you for applying for the position of \"{$roleLabel}\" at DeshIT Solutions.\n\n";
         $replyBody .= "We have successfully received your application" . ($hasCv ? " along with your attached CV" : "") . ". ";
         $replyBody .= "Our recruitment team will carefully review your profile and reach out to you if your qualifications and experience match our current requirements.\n\n";
         $replyBody .= "Application Summary:\n";
@@ -134,14 +134,14 @@ function send_auto_reply(
         $replyBody .= "If you have any questions or additional details to share, feel free to reply to this email or write to us at " . TO_EMAIL . ".\n\n";
         $replyBody .= "Best regards,\n";
         $replyBody .= "DeshIT Recruitment Team\n";
-        $replyBody .= "DeshIT IT Solutions\n";
+        $replyBody .= "DeshIT Solutions\n";
         $replyBody .= "https://deshit.in | " . TO_EMAIL . "\n";
     } else {
-        $replyFrom    = 'DeshIT IT Solutions';
+        $replyFrom    = 'DeshIT Solutions';
         $replySubject = 'Thank You for Contacting DeshIT — Inquiry Received';
 
         $replyBody  = "Dear {$name},\n\n";
-        $replyBody .= "Thank you for reaching out to DeshIT IT Solutions.\n\n";
+        $replyBody .= "Thank you for reaching out to DeshIT Solutions.\n\n";
         $replyBody .= "We have received your inquiry regarding \"{$service}\" and our consulting team will review your message and respond shortly.\n\n";
         $replyBody .= "Inquiry Summary:\n";
         $replyBody .= "------------------------------------------------\n";
@@ -153,7 +153,7 @@ function send_auto_reply(
         $replyBody .= "For urgent matters, you may also reach us directly at " . TO_EMAIL . ".\n\n";
         $replyBody .= "Best regards,\n";
         $replyBody .= "DeshIT Team\n";
-        $replyBody .= "DeshIT IT Solutions\n";
+        $replyBody .= "DeshIT Solutions\n";
         $replyBody .= "https://deshit.in | " . TO_EMAIL . "\n";
     }
 
